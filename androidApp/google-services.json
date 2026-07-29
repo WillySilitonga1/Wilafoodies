@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "197831752998",
+    "firebase_url": "https://wilafoodiesapps-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "wilafoodiesapps",
+    "storage_bucket": "wilafoodiesapps.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:197831752998:android:c8c6e3b05209c5a999d5e7",
+        "android_client_info": {
+          "package_name": "org.example.project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXKIfGxy43Sk13NQwjgTEejWd44Ub84xo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
