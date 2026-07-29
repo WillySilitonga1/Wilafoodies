@@ -11,15 +11,13 @@ workflows:
       - name: Set execution permissions
         script: |
           chmod +x gradlew
-      - name: Build iOS Framework & App
+      - name: Build iOS IPA with Codemagic CLI
         script: |
-          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
-          cd iosApp
-          xcodebuild -workspace iosApp.xcworkspace -scheme iosApp -configuration Release -sdk iphoneos archive -archivePath build/iosApp.xcarchive
-      - name: Export IPA
-        script: |
-          cd iosApp
-          xcodebuild -exportArchive -archivePath build/iosApp.xcarchive -exportOptionsPlist Configuration/Config.xcconfig -exportPath build/ipa
+          # Perintah bawaan Codemagic yang otomatis mengurus Gradle + Xcode Archive + Export IPA
+          xcode-project build-ipa \
+            --project iosApp/iosApp.xcodeproj \
+            --scheme iosApp \
+            --archive-flags="-configuration Release"
     artifacts:
-      - iosApp/build/ipa/*.ipa
-      - iosApp/build/*.xcarchive
+      - "**/*.ipa"
+      - "**/*.xcarchive"
